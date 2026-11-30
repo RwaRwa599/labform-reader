@@ -1,0 +1,130 @@
+{
+  "3mendeley_1-01": [
+    "ca125"
+  ],
+  "3mendeley_1-02": [
+    "chol_total",
+    "creatinine",
+    "hdl",
+    "triglycerides",
+    "urea"
+  ],
+  "3mendeley_1-03": [
+    "tsh"
+  ],
+  "3mendeley_1-04": [
+    "tsh"
+  ],
+  "3mendeley_1-05": [
+    "cbc",
+    "folate",
+    "hb_pattern"
+  ],
+  "3mendeley_1-06": [
+    "tsh"
+  ],
+  "3mendeley_1-07": [
+    "ferritin"
+  ],
+  "3mendeley_1-08": [
+    "alt",
+    "troponin_i",
+    "uric_acid"
+  ],
+  "3mendeley_1-09": [
+    "tsh"
+  ],
+  "3mendeley_1-10": [
+    "cbc",
+    "hb_pattern",
+    "profile_anemia"
+  ],
+  "3mendeley_1-11": [
+    "ag_ratio",
+    "albumin",
+    "alp",
+    "alt",
+    "ast",
+    "bilirubin_direct",
+    "bilirubin_total",
+    "calcium",
+    "total_protein",
+    "uric_acid"
+  ],
+  "3mendeley_1-12": [
+    "ferritin"
+  ],
+  "3mendeley_1-13": [
+    "profile_anemia"
+  ],
+  "3mendeley_1-14": [
+    "glucose_random"
+  ],
+  "3mendeley_1-15": [
+    "tsh"
+  ],
+  "3mendeley_2-01": [
+    "hb_pattern"
+  ],
+  "3mendeley_2-02": [
+    "albumin",
+    "profile_anemia",
+    "profile_liver"
+  ],
+  "3mendeley_2-03": [
+    "abo_rh",
+    "cbc",
+    "hb_pattern"
+  ],
+  "3mendeley_2-04": [
+    "cbc",
+    "hb_pattern"
+  ],
+  "3mendeley_2-05": [
+    "chol_total",
+    "creatinine",
+    "triglycerides",
+    "urea",
+    "uric_acid"
+  ],
+  "3mendeley_2-06": [
+    "cbc",
+    "hb_pattern",
+    "profile_anemia",
+    "tibc"
+  ],
+  "3mendeley_2-07": [
+    "cbc",
+    "profile_anemia"
+  ],
+  "3mendeley_2-08": [
+    "tsh"
+  ],
+  "3mendeley_2-09": [
+    "cbc",
+    "hb_pattern"
+  ],
+  "3mendeley_2-10": [
+    "ferritin"
+  ],
+  "3mendeley_2-11": [
+    "tsh"
+  ],
+  "3mendeley_2-12": [
+    "vitamin_b12"
+  ],
+  "3mendeley_2-13": [
+    "chol_total",
+    "hdl",
+    "ldl",
+    "triglycerides"
+  ],
+  "3mendeley_2-14": [
+    "ferritin"
+  ],
+  "3mendeley_2-15": [
+    "cbc",
+    "hb_pattern",
+    "tibc"
+  ]
+}

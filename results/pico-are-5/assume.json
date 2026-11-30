@@ -1,0 +1,1265 @@
+{
+  "link": "class",
+  "cutoff": null,
+  "pages": {
+    "3mendeley_1-01": {
+      "omr": [
+        "ca125",
+        "profile_tumour"
+      ],
+      "ticks": [
+        "ca125"
+      ],
+      "vlm": [
+        "fsh",
+        "prolactin",
+        "testosterone",
+        "tsh",
+        "profile_tumour"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [
+        "profile_tumour"
+      ],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-02": {
+      "omr": [
+        "chol_total",
+        "creatinine",
+        "hdl",
+        "triglycerides",
+        "urea"
+      ],
+      "ticks": [
+        "chol_total",
+        "creatinine",
+        "hdl",
+        "triglycerides",
+        "urea"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "alt",
+        "ast",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "cl",
+        "co2",
+        "egfr",
+        "glucose_fasting",
+        "glucose_random",
+        "k",
+        "ldl",
+        "microalbumin",
+        "microalbumin_creatinine",
+        "na",
+        "phosphorus",
+        "pregnancy",
+        "profile_anemia",
+        "profile_liver",
+        "profile_ogtt",
+        "profile_thyroid",
+        "psa_total",
+        "tibc",
+        "total_protein",
+        "troponin_i",
+        "tsh",
+        "uric_acid"
+      ],
+      "unmapped": [],
+      "correlation": 4258.7,
+      "skipped": false,
+      "surprise": {
+        "correlation": 4258.7,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 28
+    },
+    "3mendeley_1-03": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-04": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-05": {
+      "omr": [
+        "cbc",
+        "folate",
+        "hb_pattern"
+      ],
+      "ticks": [
+        "cbc",
+        "folate",
+        "hb_pattern"
+      ],
+      "vlm": [],
+      "extra": [],
+      "missing": [
+        "alt",
+        "hba1c",
+        "occult_blood_fit"
+      ],
+      "unmapped": [],
+      "correlation": 0.3333333333333333,
+      "skipped": false,
+      "surprise": {
+        "correlation": 0.3333333333333333,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 3
+    },
+    "3mendeley_1-06": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-07": {
+      "omr": [
+        "ferritin"
+      ],
+      "ticks": [
+        "ferritin"
+      ],
+      "vlm": [
+        "alt",
+        "cbc",
+        "folate",
+        "hb_pattern",
+        "iron",
+        "profile_anemia",
+        "tibc",
+        "vitamin_b12"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-08": {
+      "omr": [
+        "alt",
+        "troponin_i",
+        "uric_acid"
+      ],
+      "ticks": [
+        "alt",
+        "troponin_i",
+        "uric_acid"
+      ],
+      "vlm": [
+        "creatinine",
+        "profile_renal_function"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "ast",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "cea",
+        "chol_total",
+        "cl",
+        "co2",
+        "creatinine",
+        "egfr",
+        "ferritin",
+        "folate",
+        "glucose_fasting",
+        "glucose_random",
+        "hdl",
+        "iron",
+        "k",
+        "ldh",
+        "ldl",
+        "microalbumin",
+        "na",
+        "phosphorus",
+        "pregnancy",
+        "profile_anemia",
+        "profile_lipid",
+        "profile_ogtt",
+        "profile_renal_function",
+        "psa_total",
+        "tibc",
+        "total_protein",
+        "triglycerides",
+        "urea"
+      ],
+      "unmapped": [],
+      "correlation": 1.0,
+      "skipped": false,
+      "surprise": {
+        "correlation": 1.0,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 32
+    },
+    "3mendeley_1-09": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-10": {
+      "omr": [
+        "cbc",
+        "hb_pattern",
+        "profile_anemia"
+      ],
+      "ticks": [
+        "cbc",
+        "hb_pattern",
+        "profile_anemia"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "chol_total",
+        "creatinine",
+        "dheas",
+        "ft3",
+        "ft4",
+        "glucose_fasting",
+        "hba1c",
+        "hdl",
+        "microalbumin_creatinine",
+        "occult_blood_fit",
+        "pregnancy",
+        "profile_cardiovascular",
+        "profile_diabetes",
+        "profile_lipid",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "triglycerides",
+        "tsh",
+        "urea",
+        "uric_acid",
+        "vitamin_b12"
+      ],
+      "unmapped": [],
+      "correlation": 0.3333333333333333,
+      "skipped": false,
+      "surprise": {
+        "correlation": 0.3333333333333333,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 26
+    },
+    "3mendeley_1-11": {
+      "omr": [
+        "ag_ratio",
+        "albumin",
+        "alp",
+        "alt",
+        "ast",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "ggt",
+        "total_protein",
+        "uric_acid"
+      ],
+      "ticks": [
+        "ag_ratio",
+        "albumin",
+        "alp",
+        "alt",
+        "ast",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "total_protein",
+        "uric_acid"
+      ],
+      "vlm": [
+        "creatinine",
+        "ggt"
+      ],
+      "extra": [],
+      "missing": [
+        "cea",
+        "chol_total",
+        "cl",
+        "co2",
+        "creatinine",
+        "dheas",
+        "egfr",
+        "ferritin",
+        "folate",
+        "glucose_fasting",
+        "glucose_random",
+        "hdl",
+        "iron",
+        "k",
+        "ldh",
+        "ldl",
+        "microalbumin",
+        "microalbumin_creatinine",
+        "na",
+        "phosphorus",
+        "pregnancy",
+        "profile_anemia",
+        "profile_cardiovascular",
+        "profile_lipid",
+        "profile_ogtt",
+        "psa_total",
+        "tibc",
+        "triglycerides",
+        "troponin_i",
+        "urea"
+      ],
+      "unmapped": [
+        "ggt"
+      ],
+      "correlation": 815.4,
+      "skipped": false,
+      "surprise": {
+        "correlation": 815.4,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 29
+    },
+    "3mendeley_1-12": {
+      "omr": [
+        "ferritin"
+      ],
+      "ticks": [
+        "ferritin"
+      ],
+      "vlm": [
+        "alt",
+        "cbc",
+        "folate",
+        "hb_pattern",
+        "iron",
+        "profile_anemia",
+        "tibc",
+        "vitamin_b12"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-13": {
+      "omr": [
+        "profile_anemia"
+      ],
+      "ticks": [
+        "profile_anemia"
+      ],
+      "vlm": [
+        "albumin",
+        "alp",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "cbc",
+        "chol_total",
+        "creatinine",
+        "dheas",
+        "ferritin",
+        "folate",
+        "ft3",
+        "ft4",
+        "glucose_fasting",
+        "hb_pattern",
+        "hdl",
+        "iron",
+        "microalbumin_creatinine",
+        "pregnancy",
+        "profile_cardiovascular",
+        "profile_diabetes",
+        "profile_lipid",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "tibc",
+        "triglycerides",
+        "tsh",
+        "urea",
+        "uric_acid",
+        "vitamin_b12"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-14": {
+      "omr": [
+        "glucose_random"
+      ],
+      "ticks": [
+        "glucose_random"
+      ],
+      "vlm": [
+        "albumin",
+        "alp",
+        "alt",
+        "ast",
+        "bilirubin_total",
+        "calcium",
+        "chol_total",
+        "cl",
+        "co2",
+        "creatinine",
+        "egfr",
+        "hdl",
+        "k",
+        "ldl",
+        "microalbumin",
+        "na",
+        "psa_total",
+        "total_protein",
+        "triglycerides",
+        "troponin_i",
+        "urea"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_1-15": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-01": {
+      "omr": [
+        "hb_pattern"
+      ],
+      "ticks": [
+        "hb_pattern"
+      ],
+      "vlm": [
+        "cbc",
+        "ferritin",
+        "folate",
+        "profile_anemia",
+        "tibc",
+        "vitamin_b12"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-02": {
+      "omr": [
+        "albumin",
+        "profile_anemia",
+        "profile_liver"
+      ],
+      "ticks": [
+        "albumin",
+        "profile_anemia",
+        "profile_liver"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "calcium",
+        "cea",
+        "chol_total",
+        "cl",
+        "co2",
+        "creatinine",
+        "dheas",
+        "egfr",
+        "ft3",
+        "ft4",
+        "glucose_fasting",
+        "glucose_random",
+        "hdl",
+        "k",
+        "ldl",
+        "microalbumin",
+        "microalbumin_creatinine",
+        "na",
+        "pregnancy",
+        "profile_cardiovascular",
+        "profile_diabetes",
+        "profile_lipid",
+        "profile_ogtt",
+        "profile_renal_function",
+        "profile_thyroid",
+        "psa_total",
+        "triglycerides",
+        "tsh",
+        "urea",
+        "uric_acid",
+        "vitamin_b12"
+      ],
+      "unmapped": [],
+      "correlation": 2.6666666666666665,
+      "skipped": false,
+      "surprise": {
+        "correlation": 2.6666666666666665,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 30
+    },
+    "3mendeley_2-03": {
+      "omr": [
+        "abo_rh",
+        "cbc",
+        "hb_pattern"
+      ],
+      "ticks": [
+        "abo_rh",
+        "cbc",
+        "hb_pattern"
+      ],
+      "vlm": [],
+      "extra": [],
+      "missing": [
+        "hba1c",
+        "occult_blood_fit"
+      ],
+      "unmapped": [],
+      "correlation": 0.3333333333333333,
+      "skipped": false,
+      "surprise": {
+        "correlation": 0.3333333333333333,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 2
+    },
+    "3mendeley_2-04": {
+      "omr": [
+        "cbc",
+        "hb_pattern"
+      ],
+      "ticks": [
+        "cbc",
+        "hb_pattern"
+      ],
+      "vlm": [],
+      "extra": [],
+      "missing": [
+        "hba1c",
+        "occult_blood_fit"
+      ],
+      "unmapped": [],
+      "correlation": 1.0,
+      "skipped": false,
+      "surprise": {
+        "correlation": 1.0,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 2
+    },
+    "3mendeley_2-05": {
+      "omr": [
+        "chol_total",
+        "creatinine",
+        "triglycerides",
+        "urea",
+        "uric_acid"
+      ],
+      "ticks": [
+        "chol_total",
+        "creatinine",
+        "triglycerides",
+        "urea",
+        "uric_acid"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "alt",
+        "ast",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "cea",
+        "cl",
+        "co2",
+        "egfr",
+        "glucose_fasting",
+        "glucose_random",
+        "hdl",
+        "k",
+        "ldl",
+        "microalbumin",
+        "microalbumin_creatinine",
+        "na",
+        "phosphorus",
+        "pregnancy",
+        "profile_anemia",
+        "profile_liver",
+        "profile_ogtt",
+        "profile_thyroid",
+        "psa_total",
+        "tibc",
+        "total_protein",
+        "troponin_i",
+        "tsh"
+      ],
+      "unmapped": [],
+      "correlation": 2618.5,
+      "skipped": false,
+      "surprise": {
+        "correlation": 2618.5,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 29
+    },
+    "3mendeley_2-06": {
+      "omr": [
+        "cbc",
+        "hb_pattern",
+        "profile_anemia",
+        "tibc"
+      ],
+      "ticks": [
+        "cbc",
+        "hb_pattern",
+        "profile_anemia",
+        "tibc"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "alt",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "chol_total",
+        "creatinine",
+        "dheas",
+        "ft3",
+        "ft4",
+        "glucose_fasting",
+        "hba1c",
+        "hdl",
+        "microalbumin_creatinine",
+        "occult_blood_fit",
+        "pregnancy",
+        "profile_cardiovascular",
+        "profile_diabetes",
+        "profile_lipid",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "triglycerides",
+        "tsh",
+        "urea",
+        "uric_acid",
+        "vitamin_b12"
+      ],
+      "unmapped": [],
+      "correlation": 1.3333333333333333,
+      "skipped": false,
+      "surprise": {
+        "correlation": 1.3333333333333333,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 27
+    },
+    "3mendeley_2-07": {
+      "omr": [
+        "cbc",
+        "profile_anemia"
+      ],
+      "ticks": [
+        "cbc",
+        "profile_anemia"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "bilirubin_direct",
+        "bilirubin_total",
+        "calcium",
+        "chol_total",
+        "creatinine",
+        "dheas",
+        "ft3",
+        "ft4",
+        "glucose_fasting",
+        "hb_pattern",
+        "hba1c",
+        "hdl",
+        "microalbumin_creatinine",
+        "occult_blood_fit",
+        "pregnancy",
+        "profile_cardiovascular",
+        "profile_diabetes",
+        "profile_lipid",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "triglycerides",
+        "tsh",
+        "urea",
+        "uric_acid",
+        "vitamin_b12"
+      ],
+      "unmapped": [],
+      "correlation": 0.0,
+      "skipped": false,
+      "surprise": {
+        "correlation": 0.0,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 27
+    },
+    "3mendeley_2-08": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-09": {
+      "omr": [
+        "cbc",
+        "hb_pattern"
+      ],
+      "ticks": [
+        "cbc",
+        "hb_pattern"
+      ],
+      "vlm": [],
+      "extra": [],
+      "missing": [
+        "hba1c",
+        "occult_blood_fit"
+      ],
+      "unmapped": [],
+      "correlation": 1.0,
+      "skipped": false,
+      "surprise": {
+        "correlation": 1.0,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 2
+    },
+    "3mendeley_2-10": {
+      "omr": [
+        "ferritin"
+      ],
+      "ticks": [
+        "ferritin"
+      ],
+      "vlm": [
+        "alt",
+        "cbc",
+        "folate",
+        "hb_pattern",
+        "iron",
+        "profile_anemia",
+        "tibc",
+        "vitamin_b12"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-11": {
+      "omr": [
+        "tsh"
+      ],
+      "ticks": [
+        "tsh"
+      ],
+      "vlm": [
+        "tsh",
+        "ca125",
+        "creatinine",
+        "fsh",
+        "ft3",
+        "ft4",
+        "profile_anemia",
+        "profile_diabetes",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "prolactin",
+        "pth",
+        "t3",
+        "t4",
+        "testosterone",
+        "tibc",
+        "vitamin_d"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-12": {
+      "omr": [
+        "vitamin_b12"
+      ],
+      "ticks": [
+        "vitamin_b12"
+      ],
+      "vlm": [
+        "cbc",
+        "ferritin",
+        "folate",
+        "hb_pattern",
+        "pregnancy",
+        "profile_anemia",
+        "tibc"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-13": {
+      "omr": [
+        "chol_total",
+        "hdl",
+        "ldl",
+        "triglycerides"
+      ],
+      "ticks": [
+        "chol_total",
+        "hdl",
+        "ldl",
+        "triglycerides"
+      ],
+      "vlm": [],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alp",
+        "alt",
+        "ast",
+        "bilirubin_total",
+        "calcium",
+        "cl",
+        "co2",
+        "creatinine",
+        "egfr",
+        "glucose_random",
+        "k",
+        "microalbumin",
+        "na",
+        "profile_anemia",
+        "profile_liver",
+        "profile_renal_function",
+        "psa_total",
+        "total_protein",
+        "troponin_i",
+        "urea",
+        "uric_acid"
+      ],
+      "unmapped": [],
+      "correlation": 4249.0,
+      "skipped": false,
+      "surprise": {
+        "correlation": 4249.0,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 22
+    },
+    "3mendeley_2-14": {
+      "omr": [
+        "ferritin"
+      ],
+      "ticks": [
+        "ferritin"
+      ],
+      "vlm": [
+        "alt",
+        "cbc",
+        "folate",
+        "hb_pattern",
+        "iron",
+        "profile_anemia",
+        "tibc",
+        "vitamin_b12"
+      ],
+      "extra": [],
+      "missing": [],
+      "unmapped": [],
+      "correlation": null,
+      "skipped": true,
+      "surprise": {
+        "correlation": null,
+        "skipped": true,
+        "trigger_reinspect": true,
+        "n_lt_2": true
+      },
+      "n_skip_empty": 0
+    },
+    "3mendeley_2-15": {
+      "omr": [
+        "cbc",
+        "hb_pattern",
+        "tibc"
+      ],
+      "ticks": [
+        "cbc",
+        "hb_pattern",
+        "tibc"
+      ],
+      "vlm": [
+        "tsh"
+      ],
+      "extra": [],
+      "missing": [
+        "albumin",
+        "alt",
+        "creatinine",
+        "ferritin",
+        "glucose_fasting",
+        "hba1c",
+        "iron",
+        "occult_blood_fit",
+        "pregnancy",
+        "profile_cardiovascular",
+        "profile_liver",
+        "profile_renal_function",
+        "profile_thyroid",
+        "tsh",
+        "vitamin_b12"
+      ],
+      "unmapped": [],
+      "correlation": 0.3333333333333333,
+      "skipped": false,
+      "surprise": {
+        "correlation": 0.3333333333333333,
+        "skipped": false,
+        "trigger_reinspect": true
+      },
+      "n_skip_empty": 14
+    }
+  }
+}
