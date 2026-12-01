@@ -1,6 +1,7 @@
-# InternVL 1.3 — ARE 1.5 flags, one-way merge, skip dark crops.
-# Extra flags are not sent to InternVL and cannot write a tick.
-# Missing flags may add a tick. Dark crops (inner mean < HEADER_MEAN) are skipped.
+# InternVL 1.3 — ARE 1.5 flags, asymmetric merge.
+# Add (missing): InternVL must say ticked in the last word (not yes/filled/glyph)
+# and the crop must have some ink (HEADER_MEAN <= inner < ADD_WHITE).
+# Remove (extra/unmapped): drop if the crop is dark or InternVL is not strictly ticked.
 # transformers 4.51.3, 4-bit NF4. Upload pico-are-5.zip (ARE 1.5).
 
 import gc, hashlib, json, os, re, time, zipfile
@@ -18,6 +19,8 @@ CROP_SCALE = 2
 PAD = 10
 INSET = 0.30
 HEADER_MEAN = 160.0
+ADD_WHITE = 235.0
+STRICT_TICKED = frozenset({"ticked", "checked", "checkmark", "tick"})
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 SKIP_STEMS = {"geometry_overlay", "github_canvas", "canvas", "img_7435"}
 TICK_MARKS = frozenset(
@@ -59,16 +62,22 @@ def ready_crop(crop):
     return np.clip(stretched, 0, 255).astype(np.uint8)
 
 
+def parse_last_word(text, query=None) -> str:
+    t = str(text).strip().replace("$", "").replace("\\", "")
+    t = t.replace("\ufe0f", "").replace("\ufe0e", "")
+    low = re.sub(r"[^a-z]+", " ", t.lower()).strip()
+    q = re.sub(r"[^a-z]+", " ", str(query or TICK_QUERY).lower()).strip()
+    if low.startswith(q):
+        low = low[len(q) :].strip()
+    return low.split()[-1] if low else ""
+
+
 def parse_tick_empty(text, query=None):
     t = str(text).strip().replace("$", "").replace("\\", "")
     t = t.replace("\ufe0f", "").replace("\ufe0e", "")
     if not t or set(t) <= EMPTY_GLYPHS | set("[] "):
         return "empty"
-    low = re.sub(r"[^a-z]+", " ", t.lower()).strip()
-    q = re.sub(r"[^a-z]+", " ", str(query or TICK_QUERY).lower()).strip()
-    if low.startswith(q):
-        low = low[len(q) :].strip()
-    last = low.split()[-1] if low else ""
+    last = parse_last_word(text, query)
     if last in {"empty", "unchecked", "unticked", "blank", "none", "no"}:
         return "empty"
     if last in {"ticked", "checked", "checkmark", "tick", "yes", "filled"}:
@@ -76,6 +85,10 @@ def parse_tick_empty(text, query=None):
     if set(t) & TICK_MARKS:
         return "ticked"
     return "empty"
+
+
+def parse_strict_ticked(text, query=None) -> bool:
+    return parse_last_word(text, query) in STRICT_TICKED
 
 
 def unpack_zips(*dirs: Path) -> None:
@@ -284,7 +297,7 @@ def score_merged(merged, gold):
 
 
 ROOT.mkdir(parents=True, exist_ok=True)
-print("InternVL 1.3 ARE 1.5 one-way merge: missing flags only; extras cannot write ticks; skip dark crops")
+print("InternVL 1.3 ARE 1.5 asymmetric: strict add on missing; wide drop on extra/unmapped")
 print("zips in /content", [p.name for p in Path("/content").glob("*.zip")])
 print("zips in", ROOT, [p.name for p in ROOT.glob("*.zip")])
 unpack_zips(ROOT, Path("/content"))
@@ -353,9 +366,8 @@ if not reason_by:
     raise SystemExit("need flag_reasons.json from ARE 1.5 (pico-are-5.zip)")
 
 jobs = []
-n_extra_held = 0
-n_unmapped_held = 0
-n_skip_dark = 0
+n_drop_dark_extra = 0
+n_skip_dark_missing = 0
 grays = {}
 for stem, page in pages.items():
     gray = cv2.imread(str(page), cv2.IMREAD_GRAYSCALE)
@@ -369,17 +381,28 @@ for stem, page in pages.items():
             continue
         meta = reason_by.get((stem, slug), {})
         reason = meta.get("reason") or "flag"
-        if reason == "extra":
-            n_extra_held += 1
-            continue
-        if reason == "unmapped":
-            n_unmapped_held += 1
+        mean = inner_mean(gray, by_slug[slug])
+        if reason in {"extra", "unmapped"}:
+            if mean < HEADER_MEAN:
+                kept = ticks.setdefault(stem, [])
+                if slug in kept:
+                    kept.remove(slug)
+                    n_drop_dark_extra += 1
+                continue
+            jobs.append(
+                {
+                    "stem": stem,
+                    "slug": slug,
+                    "reason": reason,
+                    "query": meta.get("query") or TICK_QUERY,
+                    "inner_mean": round(mean, 1),
+                }
+            )
             continue
         if reason != "missing":
             continue
-        mean = inner_mean(gray, by_slug[slug])
         if mean < HEADER_MEAN:
-            n_skip_dark += 1
+            n_skip_dark_missing += 1
             continue
         jobs.append(
             {
@@ -393,14 +416,21 @@ for stem, page in pages.items():
 print(
     "crops",
     len(jobs),
-    "extra_not_sent",
-    n_extra_held,
-    "unmapped_not_sent",
-    n_unmapped_held,
-    "skip_dark",
-    n_skip_dark,
-    "gold ticks",
-    sum(len(v) for v in gold.values()),
+    "drop_dark_extra",
+    n_drop_dark_extra,
+    "skip_dark_missing",
+    n_skip_dark_missing,
+)
+are_after_dark = score_merged(ticks, gold) if gold else {}
+print(
+    "ticks after dark extra drop j=",
+    are_after_dark.get("jaccard"),
+    "tp",
+    are_after_dark.get("tp"),
+    "fp",
+    are_after_dark.get("fp"),
+    "fn",
+    are_after_dark.get("fn"),
 )
 
 
@@ -434,6 +464,7 @@ merged = {stem: list(ticks.get(stem, [])) for stem in pages}
 rows = []
 n_err = 0
 n_add_missing = 0
+n_drop_extra = 0
 for i, job in enumerate(jobs, 1):
     try:
         bgr, pil = crop_pair(job)
@@ -442,24 +473,35 @@ for i, job in enumerate(jobs, 1):
     except Exception as err:
         raw = f"ERR {type(err).__name__}: {err}"
         n_err += 1
-    reading = parse_tick_empty(raw, job.get("query") or TICK_QUERY)
+    q = job.get("query") or TICK_QUERY
+    reading = parse_tick_empty(raw, q)
+    strict = parse_strict_ticked(raw, q)
     kept = merged.setdefault(job["stem"], [])
-    # missing only: ticked may add; empty does not remove an ARE tick (extras never reach here)
-    if reading == "ticked" and job["slug"] not in kept:
-        kept.append(job["slug"])
-        n_add_missing += 1
+    mean = job.get("inner_mean")
+    reason = job["reason"]
+    if reason == "missing":
+        ink_ok = mean is not None and HEADER_MEAN <= mean < ADD_WHITE
+        if strict and ink_ok and job["slug"] not in kept:
+            kept.append(job["slug"])
+            n_add_missing += 1
+    else:
+        # extra/unmapped: drop unless InternVL is strictly ticked (wide remove)
+        if not strict and job["slug"] in kept:
+            kept.remove(job["slug"])
+            n_drop_extra += 1
     rows.append(
         {
             "page": job["stem"],
             "slug": job["slug"],
-            "reason": "missing",
+            "reason": reason,
             "reading": reading,
-            "inner_mean": job.get("inner_mean"),
+            "strict_ticked": strict,
+            "inner_mean": mean,
             "raw": str(raw)[:200],
         }
     )
     if i == 1 or i % 100 == 0 or i == len(jobs):
-        print(f"  {i}/{len(jobs)} {job['stem']} {job['slug']} {reading} {str(raw)[:80]!r}")
+        print(f"  {i}/{len(jobs)} {job['stem']} {job['slug']} {reason} {reading} strict={strict} {str(raw)[:80]!r}")
 
 scored = score_merged(merged, gold) if gold else {}
 sec = round(time.time() - t0, 1)
@@ -480,11 +522,20 @@ print(
 print("extras n", len(scored.get("extras") or []), "misses n", len(scored.get("misses") or []))
 print("extras", (scored.get("extras") or [])[:30])
 print("misses", (scored.get("misses") or [])[:30])
-print("add_missing", n_add_missing, "extra_not_sent", n_extra_held, "skip_dark", n_skip_dark)
+print(
+    "add_missing",
+    n_add_missing,
+    "drop_extra",
+    n_drop_extra,
+    "drop_dark_extra",
+    n_drop_dark_extra,
+    "skip_dark_missing",
+    n_skip_dark_missing,
+)
 
 OUT.mkdir(parents=True, exist_ok=True)
 payload = {
-    "id": "internvl3-1b-are15-oneway",
+    "id": "internvl3-1b-are15-asymmetric",
     "hf": HF,
     "status": "ok" if n_err == 0 else f"ok_with_{n_err}_errors",
     **scored,
@@ -492,11 +543,13 @@ payload = {
     "sec": sec,
     "n_crops": len(jobs),
     "n_add_missing": n_add_missing,
-    "n_extra_not_sent": n_extra_held,
-    "n_unmapped_not_sent": n_unmapped_held,
-    "n_skip_dark": n_skip_dark,
+    "n_drop_extra": n_drop_extra,
+    "n_drop_dark_extra": n_drop_dark_extra,
+    "n_skip_dark_missing": n_skip_dark_missing,
     "header_mean": HEADER_MEAN,
+    "add_white": ADD_WHITE,
     "are15_ticks": are_scored,
+    "are15_after_dark_extra_drop": are_after_dark,
 }
 (OUT / "rows_internvl3-1b.json").write_text(json.dumps(rows, indent=2))
 (OUT / "ticks_internvl3-1b.json").write_text(json.dumps(merged, indent=2))
