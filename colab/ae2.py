@@ -23,7 +23,7 @@ SKIP_STEMS = {"geometry_overlay"}
 CSV_SKIP = {"file_id", "input_path", "output_path", "score"}
 AE_RELEASE = "https://github.com/RwaRwa599/pico-layout/releases/download/ae-v1"
 AE_FILES = ("pico_to_loinc.json", "train.json")
-FIELDS_URL = "https://raw.githubusercontent.com/RwaRwa599/pico-layout/main/loinc-fields.json"
+FIELDS_URL = "https://raw.githubusercontent.com/RwaRwa599/pico-layout/main/ae/loinc-fields.json"
 
 
 @dataclass(frozen=True)

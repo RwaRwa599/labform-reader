@@ -1,4 +1,4 @@
-# ARE 1.4 (CPU): Mendeley-smoothed gates, no rare label. InternVL merge is the other notebook.
+# ARE 1.5 (CPU): tight extra (tsh only), 1.3-wide missing neighbours. InternVL merge is the other notebook.
 # Does not load a VLM. Does not write a tick from correlation.
 # Upload pages+boxes and Untitled9 OMR / assume.json / pico-ae2.zip.
 
@@ -43,7 +43,7 @@ QUERY_MISSING = (
 QUERY_UNMAPPED = "Is the checkbox ticked? Reply with only ticked or empty."
 AE_RELEASE = "https://github.com/RwaRwa599/pico-layout/releases/download/ae-v1"
 AE_FILES = ("pico_to_loinc.json", "train.json")
-FIELDS_URL = "https://raw.githubusercontent.com/RwaRwa599/pico-layout/main/loinc-fields.json"
+FIELDS_URL = "https://raw.githubusercontent.com/RwaRwa599/pico-layout/main/ae/loinc-fields.json"
 ROOT = Path("/content/are")
 OUT = Path("/content/are_out")
 ZIP_PATH = Path("/content/pico-are.zip")
@@ -298,17 +298,19 @@ def panel_family(slug, mapping, catalogue):
     return out
 
 
-def graph_neighbours(slug, mapping, catalogue, link, pair_counts, slug_counts, n_vocab):
+def graph_neighbours(slug, mapping, catalogue, link, pair_counts):
     fam = panel_family(slug, mapping, catalogue)
     klass = {
         c
         for c in catalogue
-        if c != slug
-        and c in mapping
-        and link(slug, c)
-        and classify_gate(slug, c, pair_counts, slug_counts, n_vocab) in {"and", "implies"}
+        if c != slug and c in mapping and link(slug, c) and train_count(pair_counts, slug, c) > 0
     }
     return sorted(fam | klass)
+
+
+def tight_extra(mapped, ae_extra, xor_x):
+    flagged = set(xor_x) | (set(ae_extra) & FREQUENT_OMR_EXTRAS)
+    return [s for s in mapped if s in flagged and s in FREQUENT_OMR_EXTRAS]
 
 
 def surprise(assumption: Assumption) -> dict:
@@ -330,15 +332,16 @@ def load_pico_map(path: Path) -> dict:
     return out
 
 
-def load_train_pair_counts(path: Path, holdout_bags=None):
+def load_train_pair_counts(path: Path, holdout_bags=None, source=None):
     data = json.loads(path.read_text("utf-8"))
     holdout_bags = holdout_bags or set()
     n_mendeley = n_holdout = 0
     orders = []
     for row in data["orders"]:
-        if row.get("source") != "mendeley":
+        if row.get("source") == "mendeley":
+            n_mendeley += 1
+        if source is not None and row.get("source") != source:
             continue
-        n_mendeley += 1
         bag = frozenset(row["tests"])
         if bag in holdout_bags:
             n_holdout += 1
@@ -533,7 +536,7 @@ def score_flags_vs_omr(omr, gold, flag_rows):
 
 
 ROOT.mkdir(parents=True, exist_ok=True)
-print("ARE 1.4 CPU: Mendeley gates, no rare, Laplace α=1. No GPU.")
+print("ARE 1.5 CPU: extra=tsh only, missing=1.3 neighbours. No GPU.")
 print("zips in /content", [p.name for p in Path("/content").glob("*.zip")])
 unpack_zips(ROOT, Path("/content"))
 if not (ROOT / "boxes.json").is_file():
@@ -572,18 +575,22 @@ if gp.is_file() and gp.stat().st_size > 8:
         print("gold skip", err)
 
 holdout_bags = {frozenset(v) for v in gold.values()}
-pair_counts, slug_counts, n_train, n_mendeley, n_holdout = load_train_pair_counts(
-    find_one(ROOT, "train.json"), holdout_bags
+train_path = find_one(ROOT, "train.json")
+gate_counts, gate_slugs, n_gate, n_mendeley, n_holdout = load_train_pair_counts(
+    train_path, holdout_bags, source="mendeley"
 )
+pair_counts, slug_counts, n_train, _, n_holdout_all = load_train_pair_counts(train_path, holdout_bags)
 print(
-    "mendeley",
-    n_mendeley,
-    "holdout bags",
-    n_holdout,
-    "train orders",
+    "mendeley train",
+    n_gate,
+    "all train",
     n_train,
-    "slugs",
-    len(slug_counts),
+    "mendeley rows",
+    n_mendeley,
+    "holdout mendeley",
+    n_holdout,
+    "holdout all",
+    n_holdout_all,
     "vocab",
     n_vocab,
 )
@@ -591,8 +598,8 @@ gate_hist = Counter()
 for a, b in combinations(catalogue, 2):
     if not link(a, b):
         continue
-    gate_hist[classify_gate(a, b, pair_counts, slug_counts, n_vocab)] += 1
-print("class-linked gates", dict(gate_hist), "labels", sorted(set(gate_hist) | {"and", "implies", "xor_or_off", "loose"}))
+    gate_hist[classify_gate(a, b, gate_counts, gate_slugs, n_vocab)] += 1
+print("class-linked gates (mendeley)", dict(gate_hist))
 
 print("pages", len(pages), "omr stems", len(omr), "gold stems", len(gold))
 
@@ -621,13 +628,13 @@ for stem, omr_ticks in omr.items():
     spr = surprise(got)
     extra = list(got.extra)
     missing = list(got.missing)
-    xor_x = xor_omr_extras(mapped_ticks, pair_counts, slug_counts, n_vocab)
+    xor_x = xor_omr_extras(mapped_ticks, gate_counts, gate_slugs, n_vocab)
     n_lt_2 = got.skipped and got.correlation is None
     if n_lt_2:
         kept = list(mapped_ticks)
         neigh = []
         for s in mapped_ticks:
-            for n in graph_neighbours(s, mapping, catalogue, link, pair_counts, slug_counts, n_vocab):
+            for n in graph_neighbours(s, mapping, catalogue, link, pair_counts):
                 if n not in mapped_ticks and n not in neigh:
                     neigh.append(n)
         vlm_extra = [s for s in mapped_ticks if s in FREQUENT_OMR_EXTRAS]
@@ -639,9 +646,8 @@ for stem, omr_ticks in omr.items():
         vlm_extra, vlm_missing = xor_x, []
         vlm_unmapped = list(unmapped)
     else:
-        extra_set = set(extra) | set(xor_x)
-        extra = [s for s in mapped_ticks if s in extra_set]
-        kept = [s for s in mapped_ticks if s not in extra_set]
+        extra = tight_extra(mapped_ticks, extra, xor_x)
+        kept = [s for s in mapped_ticks if s not in extra]
         vlm_extra, vlm_missing = extra, missing
         vlm_unmapped = list(unmapped)
         spr["trigger_reinspect"] = bool(vlm_extra or vlm_missing or vlm_unmapped)
@@ -756,11 +762,12 @@ OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "are_score.json").write_text(
     json.dumps(
         {
-            "id": "are-1.4",
-            "train": "mendeley-holdout",
+            "id": "are-1.5",
+            "train": "all-holdout-neighbours, mendeley-holdout-xor",
             "alpha": ALPHA,
             "and_p": AND_P,
             "n_train": n_train,
+            "n_gate": n_gate,
             "n_mendeley": n_mendeley,
             "n_holdout": n_holdout,
             "gates": dict(gate_hist),
