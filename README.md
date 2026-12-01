@@ -9,6 +9,8 @@ GitHub release `layout-v1` still serves these files. Its original blurb said 134
 
 ## Layout
 
+
+
 | Path | Role |
 |---|---|
 | `layout/boxes.json` | 123 slugs |
